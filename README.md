@@ -1,5 +1,14 @@
-- **Coding style:** Use concise, consistent comments explaining each operation with a concrete value or tensor-shape example that matches the model configuration; split chained operations into clear steps.
+# Training GPT-2 from scratch
 
+This PyTorch implementation trains a 12-layer transformer to predict the next token. Training starts from random weights and uses a subset of FineWeb-Edu.
+
+I trained the model on 30 million tokens across two NVIDIA H100 GPUs. It predicted unseen text best after about **19 passes through the training data**. Validation perplexity fell from roughly 57,000 to 74.62 at step 1,100. By step 2,000 it had risen to 140.57, even as the model improved on the training examples.
+
+I calculated perplexity by exponentiating the validation loss in the [experiment log](EXPERIMENTS.md). Lower values mean the model assigned more probability to the correct next token.
+
+## Coding style
+
+Split chained operations into steps. Use a concrete value or tensor shape from the model configuration to explain each operation.
 
 ## Where to find each part
 
